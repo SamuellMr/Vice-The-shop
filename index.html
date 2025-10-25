@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VICE - Urban Streetwear</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 25px 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 12px;
+            color: #fff;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .logo:hover {
+            transform: scale(1.1);
+            text-shadow: 0 0 50px rgba(255, 0, 0, 0.8);
+        }
+
+        nav {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #ff0000;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+
+        nav a:hover::before {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: #ff0000;
+        }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000 0%, #1a0000 50%, #000 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 800px;
+            height: 800px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,0,0,0.15) 0%, transparent 70%);
+            animation: pulseGlow 6s infinite;
+            top: -400px;
+            right: -400px;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,0,0,0.1) 0%, transparent 70%);
+            animation: pulseGlow 8s infinite;
+            bottom: -300px;
+            left: -300px;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 0.8; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-size: 140px;
+            font-weight: 900;
+            letter-spacing: 30px;
+            margin-bottom: 30px;
+            background: linear-gradient(90deg, #fff 0%, #ff0000 50%, #fff 100%);
+            background-size: 200% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientFlow 4s ease infinite;
+            transition: all 0.3s;
+        }
+
+        .hero-title:hover {
+            transform: scale(1.05);
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-subtitle {
+            font-size: 28px;
+            letter-spacing: 8px;
+            margin-bottom: 50px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            padding: 20px 60px;
+            background: transparent;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 16px;
+            letter-spacing: 3px;
+            border: 2px solid #ff0000;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .hero-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #ff0000;
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .hero-cta:hover::before {
+            left: 0;
+        }
+
+        .hero-cta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(255, 0, 0, 0.4);
+        }
+
+        /* Section */
+        section {
+            padding: 120px 80px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 14px;
+            letter-spacing: 4px;
+            color: #ff0000;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .section-title {
+            font-size: 70px;
+            font-weight: 900;
+            letter-spacing: 10px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+        }
+
+        /* Products */
+        .products-container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+            margin-bottom: 100px;
+        }
+
+        .product-card {
+            background: #0a0a0a;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,0,0,0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-20px);
+            border-color: rgba(255, 0, 0, 0.5);
+            box-shadow: 0 30px 80px rgba(255, 0, 0, 0.2);
+        }
+
+        .product-image-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            overflow: hidden;
+            background: #111;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #ff0000;
+            color: #fff;
+            padding: 8px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            z-index: 10;
+        }
+
+        .product-quick-view {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            padding: 15px 40px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border: 2px solid #ff0000;
+            opacity: 0;
+            transition: all 0.3s;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .product-card:hover .product-quick-view {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .product-quick-view:hover {
+            background: #ff0000;
+        }
+
+        .product-details {
+            padding: 35px;
+        }
+
+        .product-category {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .product-name {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            transition: color 0.3s;
+        }
+
+        .product-card:hover .product-name {
+            color: #ff0000;
+        }
+
+        .product-description {
+            font-size: 14px;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 25px;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-price {
+            font-size: 32px;
+            font-weight: 900;
+            color: #ff0000;
+            letter-spacing: 2px;
+        }
+
+        .add-to-cart {
+            background: transparent;
+            border: 2px solid #ff0000;
+            color: #fff;
+            padding: 12px 30px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .add-to-cart::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: #ff0000;
+            border-radius: 50%;
+            transition: all 0.5s;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+        }
+
+        .add-to-cart:hover::before {
+            width: 300%;
+            height: 300%;
+        }
+
+        .add-to-cart:hover {
+            transform: scale(1.05);
+        }
+
+        /* Video Section */
+        .video-showcase {
+            max-width: 1600px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .video-wrapper {
+            position: relative;
+            height: 700px;
+            border: 2px solid rgba(255, 0, 0, 0.3);
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .video-wrapper:hover {
+            border-color: #ff0000;
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.3);
+        }
+
+        .video-wrapper video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Coming Soon */
+        .coming-soon {
+            background: linear-gradient(180deg, #000 0%, #0a0000 50%, #000 100%);
+        }
+
+        .coming-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .coming-card {
+            background: #050505;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s;
+        }
+
+        .coming-badge {
+            position: absolute;
+            top: 30px;
+            right: -60px;
+            background: #ff0000;
+            color: #fff;
+            padding: 10px 80px;
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transform: rotate(45deg);
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(255, 0, 0, 0.5);
+        }
+
+        .coming-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: #ff0000;
+            box-shadow: 0 30px 80px rgba(255, 0, 0, 0.3);
+        }
+
+        .coming-image-wrapper {
+            height: 450px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .coming-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(0.5) brightness(0.7);
+            transition: all 0.8s;
+        }
+
+        .coming-card:hover .coming-image {
+            filter: grayscale(0) brightness(1);
+            transform: scale(1.2);
+        }
+
+        .coming-details {
+            padding: 30px;
+            text-align: center;
+        }
+
+        .coming-title {
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            transition: color 0.3s;
+        }
+
+        .coming-card:hover .coming-title {
+            color: #ff0000;
+        }
+
+        .coming-date {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .notify-btn {
+            width: 100%;
+            background: #ff0000;
+            border: none;
+            color: #fff;
+            padding: 15px;
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .notify-btn:hover {
+            background: #fff;
+            color: #ff0000;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 80px 80px 40px 80px;
+            border-top: 1px solid rgba(255, 0, 0, 0.3);
+        }
+
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-brand {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 10px;
+            margin-bottom: 30px;
+            color: #ff0000;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .social-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            padding: 15px 30px;
+            border: 2px solid rgba(255, 0, 0, 0.5);
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: #ff0000;
+            border-color: #ff0000;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            right: 30px;
+            background: #ff0000;
+            color: #fff;
+            padding: 20px 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: bottom 0.4s;
+            z-index: 10000;
+            box-shadow: 0 10px 40px rgba(255, 0, 0, 0.4);
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .coming-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 20px 30px;
+            }
+            .logo {
+                font-size: 30px;
+                letter-spacing: 6px;
+            }
+            nav {
+                gap: 20px;
+            }
+            nav a {
+                font-size: 12px;
+            }
+            .hero-title {
+                font-size: 60px;
+                letter-spacing: 10px;
+            }
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            section {
+                padding: 80px 30px;
+            }
+            .section-title {
+                font-size: 40px;
+            }
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .coming-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">VICE</div>
+        <nav>
+            <a href="#shop">TIENDA</a>
+            <a href="#collection">COLECCIÓN</a>
+            <a href="#contact">CONTACTO</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">VICE</h1>
+            <p class="hero-subtitle">URBAN STREETWEAR COLLECTION</p>
+            <a href="#shop" class="hero-cta">EXPLORAR AHORA</a>
+        </div>
+    </section>
+
+    <!-- Products -->
+    <section id="shop" class="products-section">
+        <div class="section-header">
+            <div class="section-label">— NUEVA COLECCIÓN</div>
+            <h2 class="section-title">DISPONIBLE AHORA</h2>
+        </div>
+        
+        <div class="products-container">
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="imagenes/1 dis.jpg" alt="Producto 1" class="product-image">
+                        <div class="product-badge">NUEVO</div>
+                        <div class="product-quick-view">VISTA RÁPIDA</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">STREETWEAR</div>
+                        <h3 class="product-name">HOODIE CLASSIC</h3>
+                        <p class="product-description">Sudadera premium con diseño exclusivo VICE. Confección de alta calidad.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$99</div>
+                            <button class="add-to-cart">AGREGAR AL CARRITO</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="imagenes/2 dis.jpg" alt="Producto 2" class="product-image">
+                        <div class="product-badge">NUEVO</div>
+                        <div class="product-quick-view">VISTA RÁPIDA</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">STREETWEAR</div>
+                        <h3 class="product-name">TEE SIGNATURE</h3>
+                        <p class="product-description">Camiseta de edición limitada con logo bordado. Material premium.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$129</div>
+                            <button class="add-to-cart">AGREGAR AL CARRITO</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-image-wrapper">
+                        <img src="imagenes/3dis.jpg" alt="Producto 3" class="product-image">
+                        <div class="product-badge">NUEVO</div>
+                        <div class="product-quick-view">VISTA RÁPIDA</div>
+                    </div>
+                    <div class="product-details">
+                        <div class="product-category">STREETWEAR</div>
+                        <h3 class="product-name">JACKET URBAN</h3>
+                        <p class="product-description">Chaqueta oversized con detalles únicos. Estilo urbano contemporáneo.</p>
+                        <div class="product-footer">
+                            <div class="product-price">$149</div>
+                            <button class="add-to-cart">AGREGAR AL CARRITO</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Video -->
+            <div class="video-showcase">
+                <div class="video-wrapper">
+                    <video controls>
+                        <source src="imagenes/video.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coming Soon -->
+    <section id="collection" class="coming-soon">
+        <div class="section-header">
+            <div class="section-label">— ADELANTO EXCLUSIVO</div>
+            <h2 class="section-title">PRÓXIMAMENTE</h2>
+        </div>
+        
+        <div class="coming-grid">
+            <div class="coming-card">
+                <div class="coming-badge">PRÓXIMAMENTE</div>
+                <div class="coming-image-wrapper">
+                    <img src="imagenes/no1.jpg" alt="Coming Soon 1" class="coming-image">
+                </div>
+                <div class="coming-details">
+                    <h3 class="coming-title">WINTER COLLECTION</h3>
+                    <div class="coming-date">LANZAMIENTO DICIEMBRE 2025</div>
+                    <button class="notify-btn">NOTIFICARME</button>
+                </div>
+            </div>
+
+            <div class="coming-card">
+                <div class="coming-badge">PRÓXIMAMENTE</div>
+                <div class="coming-image-wrapper">
+                    <img src="imagenes/no2.jpg" alt="Coming Soon 2" class="coming-image">
+                </div>
+                <div class="coming-details">
+                    <h3 class="coming-title">LIMITED EDITION</h3>
+                    <div class="coming-date">LANZAMIENTO ENERO 2026</div>
+                    <button class="notify-btn">NOTIFICARME</button>
+                </div>
+            </div>
+
+            <div class="coming-card">
+                <div class="coming-badge">PRÓXIMAMENTE</div>
+                <div class="coming-image-wrapper">
+                    <img src="imagenes/no3.jpg" alt="Coming Soon 3" class="coming-image">
+                </div>
+                <div class="coming-details">
+                    <h3 class="coming-title">NUEVA LÍNEA</h3>
+                    <div class="coming-date">LANZAMIENTO FEBRERO 2026</div>
+                    <button class="notify-btn">NOTIFICARME</button>
+                </div>
+            </div>
+
+            <div class="coming-card">
+                <div class="coming-badge">PRÓXIMAMENTE</div>
+                <div class="coming-image-wrapper">
+                    <img src="imagenes/no4.jpg" alt="Coming Soon 4" class="coming-image">
+                </div>
+                <div class="coming-details">
+                    <h3 class="coming-title">COLABORACIÓN</h3>
+                    <div class="coming-date">LANZAMIENTO MARZO 2026</div>
+                    <button class="notify-btn">NOTIFICARME</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-brand">VICE</div>
+            <div class="social-links">
+                <a href="#">INSTAGRAM</a>
+                <a href="#">FACEBOOK</a>
+                <a href="#">TIKTOK</a>
+            </div>
+            <div class="footer-bottom">
+                © 2025 VICE. TODOS LOS DERECHOS RESERVADOS.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Add to cart
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => {
+                showToast('¡Producto agregado al carrito! 🛒');
+            });
+        });
+
+        // Notify buttons
+        document.querySelectorAll('.notify-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                showToast('¡Te notificaremos cuando esté disponible! 🔔');
+            });
+        });
+
+        // Quick view
+        document.querySelectorAll('.product-quick-view').forEach(button => {
+            button.addEventListener('click', () => {
+                showToast('Vista rápida - Próximamente 👀');
+            });
+        });
+
+        // Parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            if(hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+    </script>
+</body>
+</html>
